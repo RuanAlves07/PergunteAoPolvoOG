@@ -137,29 +137,51 @@ h1 {
 
 .octopus {
     position: absolute;
-    left: 50px;
+    left: -100px;
     top: 50%;
-    transform: translateY(-50%);
-    animation: float 3s ease-in-out infinite;
+    transform: translateY(-50%) scaleX(1);
+    animation: swimIntoView 3s ease-in-out forwards;
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(-50%) scaleX(1); }
-    50% { transform: translateY(-55%) scaleX(-1); }
-}
-
-@keyframes swim {
+@keyframes swimIntoView {
     0% {
-        left: 50px;
+        left: -100px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
         opacity: 1;
     }
     100% {
+        left: 50px;
+        opacity: 1;
+    }
+}
+
+@keyframes swimToTarget {
+    to {
         opacity: 1;
     }
 }
 
 .swimming {
-    animation: swim 2s ease-in-out forwards !important;
+    animation: swimToTarget 2s ease-in-out forwards !important;
+}
+
+.loading-text {
+    text-align: center;
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: bold;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
 
 .boxes-container {
@@ -183,6 +205,19 @@ h1 {
     justify-content: center;
     position: relative;
     word-wrap: break-word;
+    opacity: 0;
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .decision-box.target {
@@ -190,6 +225,20 @@ h1 {
     color: white;
     border-color: #764ba2;
     box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+}
+
+.octopus-follower {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: none;
+}
+
+.octopus-follower.active {
+    display: block;
+    opacity: 1;
 }
 
 .result {

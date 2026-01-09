@@ -38,6 +38,7 @@
                 </svg>
             </div>
 
+            <div class="loading-text" id="loadingText">Consultando o Polvo...</div>
             <div class="boxes-container" id="boxesContainer"></div>
         </div>
 
@@ -47,6 +48,25 @@
             <button id="resetBtn" class="btn-primary">Tentar Novamente</button>
         </div>
     </div>
+
+    <!-- Polvo que segue o mouse -->
+    <svg id="octopusFollower" class="octopus-follower" viewBox="0 0 100 120" width="60" height="75">
+        <!-- Corpo -->
+        <circle cx="50" cy="40" r="25" fill="#E74C3C"/>
+        <!-- Olhos -->
+        <circle cx="42" cy="32" r="4" fill="white"/>
+        <circle cx="58" cy="32" r="4" fill="white"/>
+        <circle cx="42" cy="32" r="2" fill="black"/>
+        <circle cx="58" cy="32" r="2" fill="black"/>
+        <!-- Boca -->
+        <path d="M 45 42 Q 50 45 55 42" stroke="black" stroke-width="1.5" fill="none"/>
+        <!-- Tentáculos -->
+        <path id="tentacle1" d="M 35 60 Q 30 80 28 110" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path id="tentacle2" d="M 42 62 Q 38 85 37 115" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path id="tentacle3" d="M 50 63 Q 50 88 50 118" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path id="tentacle4" d="M 58 62 Q 62 85 63 115" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path id="tentacle5" d="M 65 60 Q 70 80 72 110" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
 
     <script src="script.js"></script>
 </body>
