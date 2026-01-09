@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.input-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.input-section p {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 1.1em;
+}
+
+#optionsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+
+.option-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.option-input-group input {
+    flex: 1;
+    padding: 12px;
+    font-size: 1em;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.option-input-group button {
+    padding: 10px 15px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.option-input-group button:hover {
+    background: #c0392b;
+}
+
+.btn-primary,
+.btn-secondary {
+    border: none;
+    padding: 12px 40px;
+    font-size: 1.1em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin: 0 10px 10px 0;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #229954;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+}
+
+.aquarium {
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 50%, #B0E0E6 100%);
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+    min-height: 500px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.water {
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.octopus {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(-50%) scaleX(1); }
+    50% { transform: translateY(-55%) scaleX(-1); }
+}
+
+@keyframes swim {
+    0% {
+        left: 50px;
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.swimming {
+    animation: swim 2s ease-in-out forwards !important;
+}
+
+.boxes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    justify-content: center;
+}
+
+.decision-box {
+    background: white;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.decision-box.target {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #764ba2;
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+}
+
+.result {
+    text-align: center;
+    background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+    border-radius: 15px;
+    padding: 40px;
+    color: white;
+}
+
+.result h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.decision {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .boxes-container {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+    }
+
+    .decision-box {
+        padding: 15px;
+        font-size: 0.9em;
+    }
+
+    #optionsContainer {
+        max-height: 300px;
+    }
+}

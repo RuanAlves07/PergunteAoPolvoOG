@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pergunte ao Polvo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐙 Pergunte ao Polvo 🐙</h1>
+        
+        <div class="input-section">
+            <p>Digite suas opções:</p>
+            <div id="optionsContainer"></div>
+            <button id="addOptionBtn" class="btn-secondary">+ Adicionar Opção</button>
+            <button id="startBtn" class="btn-primary">Começar</button>
+        </div>
+
+        <div class="aquarium" id="aquarium" style="display: none;">
+            <div class="water">
+                <svg id="octopus" class="octopus" viewBox="0 0 100 120" width="80" height="100">
+                    <!-- Corpo -->
+                    <circle cx="50" cy="40" r="25" fill="#E74C3C"/>
+                    <!-- Olhos -->
+                    <circle cx="42" cy="32" r="4" fill="white"/>
+                    <circle cx="58" cy="32" r="4" fill="white"/>
+                    <circle cx="42" cy="32" r="2" fill="black"/>
+                    <circle cx="58" cy="32" r="2" fill="black"/>
+                    <!-- Boca -->
+                    <path d="M 45 42 Q 50 45 55 42" stroke="black" stroke-width="1.5" fill="none"/>
+                    <!-- Tentáculos -->
+                    <path id="tentacle1" d="M 35 60 Q 30 80 28 110" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path id="tentacle2" d="M 42 62 Q 38 85 37 115" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path id="tentacle3" d="M 50 63 Q 50 88 50 118" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path id="tentacle4" d="M 58 62 Q 62 85 63 115" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path id="tentacle5" d="M 65 60 Q 70 80 72 110" stroke="#E74C3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="boxes-container" id="boxesContainer"></div>
+        </div>
+
+        <div id="result" class="result" style="display: none;">
+            <h2>✨ O Polvo Decidiu! ✨</h2>
+            <p class="decision" id="decisionText"></p>
+            <button id="resetBtn" class="btn-primary">Tentar Novamente</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
